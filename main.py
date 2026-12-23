@@ -130,6 +130,10 @@ def draw():
     line(d, [(255, 545), (300, 470)], APRON_DK, 16)   # apron straps
     line(d, [(425, 545), (385, 470)], APRON_DK, 16)
     d.rounded_rectangle(box(292, 690, 392, 778), radius=sc(12), fill=APRON_DK, outline=INK, width=sc(4))
+    # cream stitching just inside the pocket edge, like a real apron
+    for sx in range(304, 382, 16):
+        line(d, [(sx, 702), (sx + 8, 702)], CREAM, 3)
+        line(d, [(sx, 766), (sx + 8, 766)], CREAM, 3)
     ellipse(d, (322, 706, 362, 746), CREAM, INK, 3)   # pocket paw badge
     for dx, dy in [(-16, -8), (0, -14), (16, -8)]:
         ellipse(d, (342 + dx - 7, 716 + dy - 7, 342 + dx + 7, 716 + dy + 7), CREAM, INK, 2)
@@ -217,6 +221,11 @@ def draw():
     lat_ellipse(15, 22, (244, 170, 150), dx=82, dy=26)
     # foam heart where the pour lands
     lat_poly([(128, -64), (150, -88), (166, -64), (147, -34)], FOAM)
+    # cinnamon dust: a few deterministic specks on the crema, kept clear
+    # of the foam face so the latte art still reads at thumbnail size
+    for dx, dy, r in [(-168, 18, 4), (-148, 52, 3), (158, 30, 4),
+                      (176, -6, 3), (-120, -72, 3), (96, 76, 3)]:
+        lat_ellipse(r, r, (92, 50, 26), dx=dx, dy=dy)
 
     # ---- pouring arm + steel pitcher (over the cup) ----
     line(d, [(452, 600), (560, 520), (640, 470)], FUR, 64)
