@@ -205,8 +205,8 @@ def draw():
     def lat_poly(seq, fill):
         poly(d, [(cx + x, cy + y * sq) for x, y in seq], fill)
 
-    lat_poly([(-108, -38), (-96, -128), (-34, -72)], FOAM)   # ears
-    lat_poly([(108, -38), (96, -128), (34, -72)], FOAM)
+    lat_poly([(-112, -34), (-104, -142), (-30, -74)], FOAM)   # ears
+    lat_poly([(112, -34), (104, -142), (30, -74)], FOAM)
     lat_ellipse(118, 104, FOAM)                              # head
     lat_ellipse(66, 58, WHITE, dy=34)                        # muzzle
     lat_ellipse(13, 20, COFFEE_DK, dx=-46, dy=-16)           # open eye
@@ -239,8 +239,8 @@ def draw():
     ellipse(d, (818, 572, 848, 592), WHITE)
 
     # steam curls
-    for x0, ph in [(560, 0.0), (640, 1.4)]:
-        seq = [(x0 + 20 * math.sin(ph + t / 26), 548 - t) for t in range(0, 120, 8)]
+    for x0, ph in [(532, 0.0), (596, 1.4)]:
+        seq = [(x0 + 16 * math.sin(ph + t / 26), 548 - t) for t in range(0, 92, 8)]
         line(d, seq, (255, 255, 255, 190), 9)
 
     # scattered beans on the counter
